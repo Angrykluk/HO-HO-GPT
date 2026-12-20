@@ -4,7 +4,7 @@ Weihnachtsrätsel für die MINT-Pause in den Jahrgängen 5 bis 7. Acht Missionen
 
 ## Am Board spielen
 
-Öffne nach der Freischaltung [das Spiel auf GitHub Pages](https://angrykluk.github.io/HO-HO-GPT/) oder lade die Datei `index.html` herunter und öffne sie im Browser. Wähle **Mission starten** und frag Santa nach einer Spur. Zwei unterschiedliche passende Beiträge schalten die Auswahl frei. Wer die Lösung sofort kennt, bekommt eine Kontrollfrage.
+Öffne nach der Freischaltung [das Spiel auf GitHub Pages](https://angrykluk.github.io/HO-HO-GPT/) oder lade die Datei `index.html` herunter und öffne sie im Browser. Wähle **Mission starten** und frag Santa nach einer Spur. Schreib eine eigene Frage oder tippe auf den Vorschlag mit dem Pluszeichen und dann auf **Senden**. Stelle eine zweite Frage zur noch offenen Spur. Vergleiche beide Notizen und wähle die einzige Karte, die zu beiden passt.
 
 ## Für Lehrkräfte
 

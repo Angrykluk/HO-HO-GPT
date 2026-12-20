@@ -12,21 +12,31 @@ zurücksetzen. Das Menü ist für eine beaufsichtigte Station gedacht und
 hat keine PIN. Über das Lautsprechersymbol schaltest du Klänge dazu.
 Das Rahmensymbol wechselt ins Vollbild. Keine Mikrofonfreigabe nötig.
 
-BEISPIEL
-Wähle „Schuh-Alarm“ und starte die Mission. Frage „Ist es dort kalt?“
-und „Wo liegt das Land?“. Gib anschließend „Island“ ein.
-Wer sofort richtig rät, bekommt noch eine Kontrollfrage. Zwei unterschiedliche Fragen oder
-passende Vermutungen zum Rätsel schalten die Auswahl frei.
-Auch falsche Vermutungen zählen. Bei weniger als zwei Spuren bleibt
-die Lösung am Ende geheim. „Tipp“ schlägt nur eine Frage vor.
-Bei „Keine Lust“ kann das Team über „Weitergeben“ aufhören.
-Dreimal Unlust ohne neuen Beitrag beendet die Runde ohne Auflösung.
-Bei 50 Sekunden Restzeit erscheint die Auswahl nur mit zwei Spuren.
-Nach 150 Sekunden endet die Rätselzeit. Die Runde endet spätestens
-nach drei Minuten. Bei einer Minute Inaktivität geht es automatisch
-zum Start zurück. Im lokalen Modus erkennen Wortlisten passende
-Beiträge. Im Live-Modus beurteilt das Modell auch den Gesprächskontext.
-Beide Verfahren können einzelne Beiträge falsch einschätzen.
+SO SPIELT IHR
+1. Lest den Auftrag. Fragt Santa nach einer der beiden Spuren.
+   Tippt eine eigene Frage ein oder tippt auf den Vorschlag mit dem
+   Pluszeichen. Ihr könnt ihn ändern. Tippt dann auf „Senden“.
+2. Lest die Antwort. Die grüne Notiz hält fest, was ihr wisst.
+   Fragt nun nach der anderen Spur. Auch wenn ihr schon eine Idee
+   habt, braucht ihr beide Spuren für die Entscheidung.
+3. Vergleicht beide Notizen mit den drei Karten. Genau eine passt
+   zu beiden. Nach einem Fehlversuch gibt Santa eine Denkstütze.
+
+PROBERUNDE
+Wähle im Lehrermenü „Drei Pakete für Mexiko“. Frage „Was sieht
+Rudolph von außen?“ und danach „Was hört er beim Schütteln?“.
+Aus den beiden Spuren lässt sich das Paket ermitteln. Erst in der
+Auflösung erfahrt ihr, wie der Brauch heißt.
+
+Wiederholungen, bloßes Raten und Hilfe zählen nicht als neue Spur.
+Dreimal Unlust oder „Weitergeben“ beendet die Runde ohne Lösung.
+Nach 150 Sekunden endet die Rätselzeit. Mit weniger als zwei Spuren
+bleibt die Lösung geheim. Eine Runde dauert höchstens drei Minuten.
+Nach einer Minute ohne Eingabe kehrt das Spiel zum Start zurück.
+Lokal ordnen Wortlisten die Fragen zu. Live kann Santa auch freie
+Fragen im Kontext verstehen. Eine Zuordnung kann im Einzelfall
+danebenliegen. Dann hilft der Fragevorschlag mit dem Pluszeichen.
+
 GITHUB PAGES
 1. Lege ein Repository an, z. B. ho-ho-gpt. Für GitHub Free ein
    öffentliches Repository verwenden. Die Lösungen stehen im Quelltext.
@@ -78,20 +88,20 @@ Fehlende, zu lange oder ungeeignete Antworten werden durch vorbereitete
 Tipps ersetzt. Die App wartet höchstens rund sieben Sekunden auf die KI.
 
 DATEN UND GRENZEN
-Bekannte Unlust-Sätze, direkte Lösungstreffer und identische bereits
+Bekannte Unlust-Sätze, direkte Lösungsvorschläge und identische bereits
 gewertete Beiträge werden lokal behandelt. Sonstige Chatfragen sendet
 das Spiel im Modus „KI live“ jeweils vollständig
 an OpenAI. Damit Santa Rückfragen einordnen kann, übermittelt es bei
 jeder weiteren Anfrage auch den bisherigen Dialog derselben Runde.
 Im Spiel bleiben diese Daten nur bis zum Rundenende im Arbeitsspeicher.
-Lösungstreffer, Auswahlknöpfe und Kontrollfragen verarbeitet die Seite
+Direkte Lösungsvorschläge und die Kartenauswahl verarbeitet die Seite
 lokal. Je Runde sind bis zu sechs KI-Anfragen möglich. Bei Zeitüberschreitung
 oder einem Fehler erscheinen lokale Hinweise. Eine bereits übertragene
 Frage kann auch dann bei OpenAI angekommen sein.
 
 Beispiel für einen Test mit „Licht auf dem Kopf“
-Frage „Gib mir einen Hinweis ohne Flaggenfarben.“ und anschließend
-„Hat dieses Land eine gemeinsame Grenze mit Finnland?“
+Frage „Welche Farbe hat die Fläche hinter dem Kreuz?“ und dann
+„Und welche Farbe hat das Kreuz selbst?“
 Erst mit „Santa · KI“ gekennzeichnete Antworten kommen vom Modell.
 
 Einfache lokale Muster erkennen einige private Angaben. Der Filter
