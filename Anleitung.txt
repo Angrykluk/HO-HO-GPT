@@ -100,8 +100,13 @@ WENN ETWAS HAKT
 Bei HTTP 401 einen frischen Kurzzeitcode verwenden. Bei 403 die Rechte
 des Projekts prüfen. Bei 429 Guthaben und Limits prüfen. Wenn WebRTC
 im Schulnetz blockiert ist, bleibt der lokale Spielmodus verfügbar.
-Fehlende, zu lange oder ungeeignete Antworten werden durch vorbereitete
-Tipps ersetzt. Die App wartet höchstens rund neun Sekunden auf die KI.
+Während der Runde steht oben rechts „KI live“ oder „Lokal“.
+Fehlt eine brauchbare Antwort oder gibt sie zu viel vor, versucht es
+Santa einmal neu. Jeder Versuch hat höchstens 20 Sekunden Zeit.
+Bei zwei Fehlschlägen bleibt die Frage zum Bearbeiten erhalten.
+Bei Verbindungsverlust schaltet das Spiel auf lokale Antworten um.
+„Verbindungsdiagnose“ im Lehrermenü zeigt die letzten fünf Störungen
+mit Uhrzeit ohne Fragen, Antworten oder Zugangsdaten bis zum Neuladen.
 
 DATEN UND GRENZEN
 Im Live-Modus sendet das Spiel vollständige Beiträge an OpenAI,
@@ -110,10 +115,9 @@ Angaben werden vorher lokal abgefangen. Die KI erhält die Spielstufe, die Bildr
 die aktuelle Markierung, die bekannten Spuren und die letzten zwölf
 Gesprächseinträge dieser Runde. Die eigentliche Lösungsprüfung erfolgt
 auf dem Gerät. Der Dialog wird am Rundenende aus dem Spiel gelöscht.
-Pro Runde sind bis zu sechs KI-Anfragen möglich. Weitere Beiträge
-beantwortet das Spiel lokal. Bei Zeitüberschreitung
-oder einem Fehler erscheinen lokale Hinweise. Eine bereits übertragene
-Frage kann auch dann bei OpenAI angekommen sein.
+Die Anzahl der Fragen pro Runde ist offen. Pro Frage sind bis zu zwei
+KI-Anfragen möglich. Dadurch können zusätzliche Kosten entstehen.
+Bei einer Zeitüberschreitung kann eine Anfrage bereits verarbeitet worden sein.
 
 Einfache lokale Muster erkennen einige private Angaben. Der Filter
 ist unvollständig. Keine Namen, Kontakte oder privaten Daten eingeben.
