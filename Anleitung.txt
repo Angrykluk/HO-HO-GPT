@@ -1,0 +1,125 @@
+HO-HO-GPT  ·  Mission Weihnachten
+MINT-Pause für die Klassen 5–7
+
+PROBERUNDE
+ZIP vollständig entpacken und index.html mit Edge oder Chrome öffnen.
+„Mission starten“ genügt. Die Grafik, die acht Rätsel und alle Effekte
+stecken in dieser Datei. Das Spiel läuft auch ohne Netz oder Konto.
+
+Oben rechts öffnet „Lokal“ das Lehrermenü. Dort kannst du für den Test
+eine Mission festlegen, die Boardtastatur ausblenden oder den Baum
+zurücksetzen. Das Menü ist für eine beaufsichtigte Station gedacht und
+hat keine PIN. Über das Lautsprechersymbol schaltest du Klänge dazu.
+Das Rahmensymbol wechselt ins Vollbild. Keine Mikrofonfreigabe nötig.
+
+BEISPIEL
+Wähle „Schuh-Alarm“ und starte die Mission. Frage „Ist es dort kalt?“
+und „Wo liegt das Land?“. Gib anschließend „Island“ ein.
+Wer sofort richtig rät, bekommt noch eine Kontrollfrage. Zwei unterschiedliche Fragen oder
+passende Vermutungen zum Rätsel schalten die Auswahl frei.
+Auch falsche Vermutungen zählen. Bei weniger als zwei Spuren bleibt
+die Lösung am Ende geheim. „Tipp“ schlägt nur eine Frage vor.
+Bei „Keine Lust“ kann das Team über „Weitergeben“ aufhören.
+Dreimal Unlust ohne neuen Beitrag beendet die Runde ohne Auflösung.
+Bei 50 Sekunden Restzeit erscheint die Auswahl nur mit zwei Spuren.
+Nach 150 Sekunden endet die Rätselzeit. Die Runde endet spätestens
+nach drei Minuten. Bei einer Minute Inaktivität geht es automatisch
+zum Start zurück. Im lokalen Modus erkennen Wortlisten passende
+Beiträge. Im Live-Modus beurteilt das Modell auch den Gesprächskontext.
+Beide Verfahren können einzelne Beiträge falsch einschätzen.
+GITHUB PAGES
+1. Lege ein Repository an, z. B. ho-ho-gpt. Für GitHub Free ein
+   öffentliches Repository verwenden. Die Lösungen stehen im Quelltext.
+2. Lade ausschließlich index.html in das Hauptverzeichnis des Branches
+   main hoch. Änderungen speichern (Commit changes).
+3. Unter Settings → Pages → Build and deployment → Deploy from a branch
+   den Branch main und / (root) wählen und Save anklicken.
+4. Über Visit site die veröffentlichte HTTPS-Adresse am Board öffnen.
+   Anleitung unter https://docs.github.com/de/pages
+   Auch über GitHub startet das Spiel immer im lokalen Modus.
+
+OPENAI LIVE EINRICHTEN
+Nur nach schulischer Freigabe und in einer beaufsichtigten Runde nutzen.
+Teste das Board vorab im Schulnetz. Am einfachsten ist ein am Board
+angeschlossener Windows-Rechner. Für ein eigenständiges Android-Board
+brauchst du einen vertraulichen Weg, den langen Kurzzeitcode zu übertragen.
+
+1. Im eigenen OpenAI-Projekt unter https://platform.openai.com/api-keys
+   einen separaten Projekt-Key mit kurzem Ablaufdatum erstellen. Wenn
+   verfügbar, ein niedriges hartes Schlüssellimit festlegen. Benötigt werden
+   Guthaben, Zugriff auf gpt-realtime-mini und die Berechtigung für
+   POST /v1/realtime/client_secrets.
+2. An einem vertrauten Windows-PC ohne sichtbare Projektion die Datei
+   Kurzzeitcode.cmd starten. NUR im schwarzen Fenster den regulären
+   Projekt-Key (sk-…) verdeckt eingeben oder einfügen. Enter drücken.
+   Der Helfer nutzt Windows PowerShell, ruft direkt OpenAI auf und
+   schreibt keine Zugangsdaten in Dateien. Er benötigt keine Adminrechte.
+3. Der erzeugte temporäre Code beginnt mit ek_. Nur diesen Code am
+   Board verwenden. Bei gleicher Windows-Sitzung mit j kopieren.
+   Im Spiel oben rechts „Lokal“ öffnen, Code einfügen und innerhalb
+   von fünf Minuten nach Erzeugung „KI verbinden“ anklicken. Den
+   Kurzzeitcode ebenfalls vertraulich behandeln. Er kann bis zu seinem
+   Ablauf weitere Sitzungen ermöglichen. Terminal danach schließen,
+   Zwischenablage einschließlich Verlauf leeren. Nichts in GitHub,
+   Webseiten-Quelltext, E-Mails oder URLs einfügen.
+4. „KI live“ zeigt einen offenen Datenkanal. Mit „Fertig“ zurück.
+   Stelle eine Frage. Eine echte Modellantwort ist als „Santa · KI“
+   gekennzeichnet. Bei „Santa · Tipp“ wurde lokal geantwortet.
+   Das Spiel trennt die Sitzung nach 55 Minuten. Ein Neuladen beendet
+   die Verbindung und setzt den Baum zurück. Bei Bedarf neu aktivieren.
+5. Nach der Pause im Startmenü „KI live“ → „Trennen“ wählen, Tab
+   schließen und den Projekt-Key auf der Plattform widerrufen.
+
+WENN ETWAS HAKT
+Bei HTTP 401 einen frischen Kurzzeitcode verwenden. Bei 403 die Rechte
+des Projekts prüfen. Bei 429 Guthaben und Limits prüfen. Wenn WebRTC
+im Schulnetz blockiert ist, bleibt der lokale Spielmodus verfügbar.
+Fehlende, zu lange oder ungeeignete Antworten werden durch vorbereitete
+Tipps ersetzt. Die App wartet höchstens rund sieben Sekunden auf die KI.
+
+DATEN UND GRENZEN
+Bekannte Unlust-Sätze, direkte Lösungstreffer und identische bereits
+gewertete Beiträge werden lokal behandelt. Sonstige Chatfragen sendet
+das Spiel im Modus „KI live“ jeweils vollständig
+an OpenAI. Damit Santa Rückfragen einordnen kann, übermittelt es bei
+jeder weiteren Anfrage auch den bisherigen Dialog derselben Runde.
+Im Spiel bleiben diese Daten nur bis zum Rundenende im Arbeitsspeicher.
+Lösungstreffer, Auswahlknöpfe und Kontrollfragen verarbeitet die Seite
+lokal. Je Runde sind bis zu sechs KI-Anfragen möglich. Bei Zeitüberschreitung
+oder einem Fehler erscheinen lokale Hinweise. Eine bereits übertragene
+Frage kann auch dann bei OpenAI angekommen sein.
+
+Beispiel für einen Test mit „Licht auf dem Kopf“
+Frage „Gib mir einen Hinweis ohne Flaggenfarben.“ und anschließend
+„Hat dieses Land eine gemeinsame Grenze mit Finnland?“
+Erst mit „Santa · KI“ gekennzeichnete Antworten kommen vom Modell.
+
+Einfache lokale Muster erkennen einige private Angaben. Der Filter
+ist unvollständig. Keine Namen, Kontakte oder privaten Daten eingeben.
+Nur unter Aufsicht und mit schulischer Freigabe einsetzen. Für die
+Verarbeitung personenbezogener Daten von Kindern unter 13 Jahren
+oder unter dem jeweils geltenden digitalen Einwilligungsalter sieht
+OpenAI vorab Zero Data Retention vor. Die Seite aktiviert diese
+Einstellung nicht. Bei ungeklärten Voraussetzungen lokal spielen.
+Bei Onlinebetrieb fallen
+technische Verbindungsdaten bei den beteiligten Diensten an. Das ist
+keine Zusicherung von Zero Data Retention. Die Schule muss den Einsatz
+einschließlich der Anforderungen für unter 13-Jährige vorab prüfen.
+Die Begrenzungen der HTML-Datei sind keine serverseitige Kostensperre.
+
+Technische Referenzen
+https://developers.openai.com/api/docs/guides/realtime-webrtc
+https://developers.openai.com/api/docs/guides/realtime-conversations
+https://developers.openai.com/api/docs/guides/safety-checks/under-18-api-guidance
+https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety
+
+Hintergrund zu den Missionen
+https://www.visiticeland.com/article/christmas-in-iceland/
+https://www.visitfinland.com/en/articles/taste-finlands-four-seasons/
+https://spaceplace.nasa.gov/seasons/en/
+https://visitsweden.com/what-to-do/culture-history-and-art/swedish-traditions/christmas/lucia/
+https://www.japan.travel/en/au/media-releases/a-guide-to-the-best-winter-experiences-in-japan/
+https://www.spain.info/de/top/traditionen-weihnachten-spanien/
+https://www.visitnorway.com/things-to-do/food-and-drink/the-norwegian-cookbook/santas-porridge/
+https://www.gob.mx/agricultura/articulos/las-pinatas-colorida-tradicion-230040?idiom=es
+
