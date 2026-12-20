@@ -248,7 +248,7 @@ const missions=[
  intro:'Ho, ho, hoppla! Beim Aufräumen habe ich alles umgestellt. Auf dem Boden ist ein Abdruck. Und im Geschenkpapier spiegelt sich noch der alte Platz.',
  tracks:[
  ['Abdruck','Wie sieht der Abdruck aus?','abdruck abdrucke boden fussabdruck schlamm schmutz dreck sohle profil schuh stiefel socke strumpf fuss kleidung anzieh laufen muster','In der dünnen Schicht aus Matsch sind tiefe Zacken zu sehen. Sie wiederholen sich ganz regelmäßig, wie ein Muster.','Tiefes Profil im Matsch','Was hinterlassen die beiden Kleidungsstücke auf einem nassen Boden?'],
- ['Spiegelbild','Was erkennst du im Geschenkpapier?','spiegel papier geschenkpapier platz ort wo stand lag fenster kamin feuer scheibe glas aussen draussen schnee sehen siehst blick hintergrund umgebung','In der Folie sehe ich Schneeflocken hinter einer Glasscheibe. Sie schmelzen nicht, weil sie draußen sind.','Schnee draußen hinter Glas','Was könnte die glänzende Folie von der Umgebung zeigen?']],
+ ['Spiegelbild','Was erkennst du im Geschenkpapier?','spiegel spiegelt widerspiegel folie verpackung papier geschenkpapier platz ort wo stand lag fenster kamin feuer scheibe glas aussen draussen schnee sehen siehst blick hintergrund umgebung','In der Folie sehe ich Schneeflocken hinter einer Glasscheibe. Sie schmelzen nicht, weil sie draußen sind.','Schnee draußen hinter Glas','Was könnte die glänzende Folie von der Umgebung zeigen?']],
  cards:['Stiefel am Fenster','Stiefel am Kamin','Socke am Fenster','Socke am Kamin'],answer:'In den Stiefel am Fenster!',why:'Nur eine feste Sohle drückt ein Profil in den Matsch. Die Schneeflocken hinter Glas verraten das Fenster. In Island stellen Kinder für die 13 Weihnachtsgesellen Schuhe ans Fenster.'
 },
 {
@@ -317,7 +317,7 @@ const wissen=[
   fragen:[
    [/weihnachtsgesell|wer (sind|ist).*wichtel|wie viele.*gesell/,'In Island gibt es Geschichten über 13 Weihnachtsgesellen. Einer nach dem anderen kommt vor Weihnachten zu Besuch.'],
    [/was (ist|heisst|bedeutet).*profil/,'Profil nennt man die Rillen und Erhebungen unter einem Schuh. Sie helfen auf glattem Boden und hinterlassen Abdrücke.'],
-   [/was.*geschenk|welches geschenk|eingepackt/,'Was im Päckchen steckt, habe ich nicht nachgesehen. Ich möchte es wieder genau dorthin legen, wo es vor dem Aufräumen war.']
+   [/was (?:steckt|ist|war) (?:in (?:dem )?|im )(?:geschenk|packchen)\b|welches geschenk\b|was .*eingepackt/,'Was im Päckchen steckt, habe ich nicht nachgesehen. Ich möchte es wieder genau dorthin legen, wo es vor dem Aufräumen war.']
   ]
  },
  {
@@ -697,8 +697,12 @@ function localReply(t){
   }
   if(subject===0&&/herein|hinein|rein|getrag|mitgebracht|reingekommen/.test(t)&&!foil)
    return info('An einer Unterseite mit Rillen bleibt draußen leicht Matsch hängen. Wenn man drinnen auftritt, kann sich das Muster auf den Boden übertragen.',true);
+  if(/spiegel|folie|geschenkpapier|verpackung/.test(t)&&!print&&!/flock|schnee/.test(t))
+   return {k:1,text:used.includes(1)?'Die Flocken fallen hinter dem Glas weiter. Ich stand auf der warmen Seite und sah sie nur als Spiegelbild im Papier.':m.tracks[1][3]};
   if(foil&&/draussen|flock|schnee/.test(t))return {k:1,text:'Draußen waren die Schneeflocken. Ich selbst stand im Zimmer und sah sie im glänzenden Papier durch eine Scheibe.'}
  }
+ const example=m.tracks.findIndex(x=>norm(x[1])===t);
+ if(example>=0&&!used.includes(example))return {k:example,text:m.tracks[example][3]};
  const faq=w.fragen.find(([test])=>test.test(t));
  if(faq)return info(faq[1],true);
  if(/^(hallo|hey|hi|moin|ho ho ho)( santa)?$/.test(t))return info('Ho ho ho! Ich bin ganz Ohr. Was fällt dir an meinem Fall auf?');
