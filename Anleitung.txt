@@ -1,8 +1,9 @@
 HO-HO-GPT  ·  Mission Weihnachten
 MINT-Pause für die Klassen 5–7
 
-PROBERUNDE
-ZIP vollständig entpacken und index.html mit Edge oder Chrome öffnen.
+START AM BOARD
+Direkt im Browser https://angrykluk.github.io/HO-HO-GPT/ öffnen.
+Alternativ die ZIP entpacken und index.html mit Edge oder Chrome öffnen.
 „Mission starten“ genügt. Die Grafik, die acht Rätsel und alle Effekte
 stecken in dieser Datei. Das Spiel läuft auch ohne Netz oder Konto.
 
@@ -13,29 +14,36 @@ hat keine PIN. Über das Lautsprechersymbol schaltest du Klänge dazu.
 Das Rahmensymbol wechselt ins Vollbild. Keine Mikrofonfreigabe nötig.
 
 SO SPIELT IHR
-1. Lest den Auftrag. Fragt Santa nach einer der beiden Spuren.
-   Tippt eine eigene Frage ein oder tippt auf den Vorschlag mit dem
-   Pluszeichen. Ihr könnt ihn ändern. Tippt dann auf „Senden“.
-2. Lest die Antwort. Die grüne Notiz hält fest, was ihr wisst.
-   Fragt nun nach der anderen Spur. Auch wenn ihr schon eine Idee
-   habt, braucht ihr beide Spuren für die Entscheidung.
-3. Vergleicht beide Notizen mit den drei Karten. Genau eine passt
-   zu beiden. Nach einem Fehlversuch gibt Santa eine Denkstütze.
+1. Schaut euch alle vier Bilder an und lest Santas Geschichte. Was
+   könnte euch helfen, zwei der Bilder zu unterscheiden? Fragt Santa.
+2. Tippt auf ein Bild, das nach seiner Antwort sicher ausscheidet.
+   Stimmt eure Wahl, werden beide unpassenden Bilder abgedunkelt.
+3. Vergleicht die zwei übrigen Bilder. Was müsst ihr noch wissen?
+   Stellt dazu eine zweite Frage.
+4. Tippt auf das Bild, das zu beiden Hinweisen passt. Für jede gelöste
+   Mission leuchtet ein weiteres Licht am gemeinsamen Baum.
+
+Wenn ihr feststeckt, gibt „Denkanstoß“ eine kleine Hilfe. Erst danach
+lässt sich mit „Beispielfrage“ ein Vorschlag ins leere Feld einfügen.
+Ihr könnt ihn ändern. Tippt zum Abschicken auf „Senden“.
 
 PROBERUNDE
-Wähle im Lehrermenü „Drei Pakete für Mexiko“. Frage „Was sieht
-Rudolph von außen?“ und danach „Was hört er beim Schütteln?“.
-Aus den beiden Spuren lässt sich das Paket ermitteln. Erst in der
-Auflösung erfahrt ihr, wie der Brauch heißt.
+Wähle im Lehrermenü „Finnland · Kling im Milchreis“.
+Frage „Wer saß neben dem Kind?“. Links und rechts saß je ein Nachbar.
+Schale 1 oder 4 antippen. Nun sind nur noch 2 und 3 im Rennen.
+Frage „Was hat Rudolph gehört?“. Nur die 3 hat einen Metalllöffel,
+der beim Fallen hell klingt. Tippe auf die 3.
+Der Einstieg über das Geräusch funktioniert genauso.
 
-Wiederholungen, bloßes Raten und Hilfe zählen nicht als neue Spur.
-Dreimal Unlust oder „Weitergeben“ beendet die Runde ohne Lösung.
-Nach 150 Sekunden endet die Rätselzeit. Mit weniger als zwei Spuren
-bleibt die Lösung geheim. Eine Runde dauert höchstens drei Minuten.
-Nach einer Minute ohne Eingabe kehrt das Spiel zum Start zurück.
-Lokal ordnen Wortlisten die Fragen zu. Live kann Santa auch freie
-Fragen im Kontext verstehen. Eine Zuordnung kann im Einzelfall
-danebenliegen. Dann hilft der Fragevorschlag mit dem Pluszeichen.
+ZEIT UND WECHSEL
+Das Zeitlimit ist beim Öffnen der Seite aus. Im Lehrermenü lässt sich
+für die folgenden Runden ein Countdown von fünf Minuten einschalten.
+Ohne Zeitlimit gibt es keine Unterbrechung bei längeren Denkpausen.
+„Weitergeben“, dreimal Unlust oder Zeitablauf beenden die Runde ohne
+Auflösung. Nach dem Ergebnis geht es automatisch zum Start zurück.
+Lokal ordnen Wortlisten die Fragen zu. Im Live-Modus kann Santa auch
+freie Formulierungen im Kontext verstehen. Eine Zuordnung kann im
+Einzelfall danebenliegen. Dann hilft die Beispielfrage.
 
 GITHUB PAGES
 1. Lege ein Repository an, z. B. ho-ho-gpt. Für GitHub Free ein
@@ -98,11 +106,6 @@ Direkte Lösungsvorschläge und die Kartenauswahl verarbeitet die Seite
 lokal. Je Runde sind bis zu sechs KI-Anfragen möglich. Bei Zeitüberschreitung
 oder einem Fehler erscheinen lokale Hinweise. Eine bereits übertragene
 Frage kann auch dann bei OpenAI angekommen sein.
-
-Beispiel für einen Test mit „Licht auf dem Kopf“
-Frage „Welche Farbe hat die Fläche hinter dem Kreuz?“ und dann
-„Und welche Farbe hat das Kreuz selbst?“
-Erst mit „Santa · KI“ gekennzeichnete Antworten kommen vom Modell.
 
 Einfache lokale Muster erkennen einige private Angaben. Der Filter
 ist unvollständig. Keine Namen, Kontakte oder privaten Daten eingeben.
