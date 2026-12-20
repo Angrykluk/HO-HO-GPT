@@ -1,11 +1,11 @@
 HO-HO-GPT  ·  Mission Weihnachten
-MINT-Pause für die Klassen 5–7
+MINT-Pause ab Klasse 5
 
 START AM BOARD
 Direkt im Browser https://angrykluk.github.io/HO-HO-GPT/ öffnen.
 Alternativ die ZIP entpacken und index.html mit Edge oder Chrome öffnen.
-„Mission starten“ genügt. Die Grafik, die acht Rätsel und alle Effekte
-stecken in dieser Datei. Das Spiel läuft auch ohne Netz oder Konto.
+„Mission starten“ antippen und die Klassenstufe wählen. Alle 16 Fälle
+stecken mit den Grafiken in der HTML-Datei. Das Spiel läuft auch ohne Netz oder Konto.
 
 Oben rechts öffnet „Lokal“ das Lehrermenü. Dort kannst du für den Test
 eine Mission festlegen, die Boardtastatur ausblenden oder den Baum
@@ -13,27 +13,35 @@ zurücksetzen. Das Menü ist für eine beaufsichtigte Station gedacht und
 hat keine PIN. Über das Lautsprechersymbol schaltest du Klänge dazu.
 Das Rahmensymbol wechselt ins Vollbild. Keine Mikrofonfreigabe nötig.
 
-SO SPIELT IHR
-1. Schaut euch alle vier Bilder an und lest Santas Geschichte. Was
-   könnte euch helfen, zwei der Bilder zu unterscheiden? Fragt Santa.
-2. Tippt auf ein Bild, das nach seiner Antwort sicher ausscheidet.
-   Stimmt eure Wahl, werden beide unpassenden Bilder abgedunkelt.
-3. Vergleicht die zwei übrigen Bilder. Was müsst ihr noch wissen?
-   Stellt dazu eine zweite Frage.
-4. Tippt auf das Bild, das zu beiden Hinweisen passt. Für jede gelöste
-   Mission leuchtet ein weiteres Licht am gemeinsamen Baum.
+KLASSENWAHL
+Für jede Runde wählt die Gruppe ihre Stufe. Die Zeit startet erst
+danach und nur bei eingeschaltetem Timer. Klasse 5 spielt die acht
+Originalfälle. Ab Klasse 6 gibt es acht neue Fälle mit denselben
+Bildern. Die Lösung kann sich ändern. Klasse 6 erhält eine konkrete
+Starthilfe, Klasse 7 einen kürzeren Hinweis. Ab Klasse 8 startet die
+Runde ohne Starthilfe. Denkanstöße bleiben freiwillig verfügbar.
 
-Wenn ihr feststeckt, gibt „Denkanstoß“ eine kleine Hilfe. Erst danach
-lässt sich mit „Beispielfrage“ ein Vorschlag ins leere Feld einfügen.
-Ihr könnt ihn ändern. Tippt zum Abschicken auf „Senden“.
+SO SPIELT IHR
+Ihr könnt Santa frei fragen, eine Vermutung äußern oder nachhaken.
+Tippt auf ein Bild, wenn ihr euch darauf beziehen wollt. Ein zweiter
+Tipp hebt die Markierung auf. Alle vier Bilder bleiben verfügbar.
+Nach einer eigenen Frage oder Überlegung zum Fall könnt ihr eure Idee
+mit „Bild prüfen“ testen. Oder ihr schreibt z. B. „Ich löse Bild 2“.
+Bis dahin könnt ihr so lange nachfragen, wie ihr möchtet. Kein Bild
+wird automatisch gestrichen. Bei einem Fehlversuch gibt Santa einen
+Denkanstoß. Bringt vor dem nächsten Versuch eine neue Idee oder Frage
+ein. Für eine gelöste Mission leuchtet ein Licht am gemeinsamen Baum.
+
+„Denkanstoß“ ist freiwillig. Bei Bedarf könnt ihr
+danach eine „Beispielfrage“ ins freie Eingabefeld übernehmen.
 
 PROBERUNDE
-Wähle im Lehrermenü „Finnland · Kling im Milchreis“.
-Frage „Wer saß neben dem Kind?“. Links und rechts saß je ein Nachbar.
-Schale 1 oder 4 antippen. Nun sind nur noch 2 und 3 im Rennen.
-Frage „Was hat Rudolph gehört?“. Nur die 3 hat einen Metalllöffel,
-der beim Fallen hell klingt. Tippe auf die 3.
-Der Einstieg über das Geräusch funktioniert genauso.
+Wähle „Finnland“ im Lehrermenü und beim Start „Klasse 5“.
+„Was ist eine Glücksmandel?“ erklärt den Brauch.
+„Wer saß neben dem Kind?“ ergibt eine Beobachtung zur Sitzordnung.
+„Warum?“ lässt Santa das erklären. „Was hat Rudolph gehört?“
+liefert die Beobachtung zum Geräusch. Wenn du so weit bist, kannst du
+Schale 3 markieren und „Bild prüfen“ antippen.
 
 ZEIT UND WECHSEL
 Das Zeitlimit ist beim Öffnen der Seite aus. Im Lehrermenü lässt sich
@@ -82,7 +90,7 @@ brauchst du einen vertraulichen Weg, den langen Kurzzeitcode zu übertragen.
    Webseiten-Quelltext, E-Mails oder URLs einfügen.
 4. „KI live“ zeigt einen offenen Datenkanal. Mit „Fertig“ zurück.
    Stelle eine Frage. Eine echte Modellantwort ist als „Santa · KI“
-   gekennzeichnet. Bei „Santa · Tipp“ wurde lokal geantwortet.
+   gekennzeichnet. Bei „Santa · lokal“ wurde lokal geantwortet.
    Das Spiel trennt die Sitzung nach 55 Minuten. Ein Neuladen beendet
    die Verbindung und setzt den Baum zurück. Bei Bedarf neu aktivieren.
 5. Nach der Pause im Startmenü „KI live“ → „Trennen“ wählen, Tab
@@ -93,17 +101,17 @@ Bei HTTP 401 einen frischen Kurzzeitcode verwenden. Bei 403 die Rechte
 des Projekts prüfen. Bei 429 Guthaben und Limits prüfen. Wenn WebRTC
 im Schulnetz blockiert ist, bleibt der lokale Spielmodus verfügbar.
 Fehlende, zu lange oder ungeeignete Antworten werden durch vorbereitete
-Tipps ersetzt. Die App wartet höchstens rund sieben Sekunden auf die KI.
+Tipps ersetzt. Die App wartet höchstens rund neun Sekunden auf die KI.
 
 DATEN UND GRENZEN
-Bekannte Unlust-Sätze, direkte Lösungsvorschläge und identische bereits
-gewertete Beiträge werden lokal behandelt. Sonstige Chatfragen sendet
-das Spiel im Modus „KI live“ jeweils vollständig
-an OpenAI. Damit Santa Rückfragen einordnen kann, übermittelt es bei
-jeder weiteren Anfrage auch den bisherigen Dialog derselben Runde.
-Im Spiel bleiben diese Daten nur bis zum Rundenende im Arbeitsspeicher.
-Direkte Lösungsvorschläge und die Kartenauswahl verarbeitet die Seite
-lokal. Je Runde sind bis zu sechs KI-Anfragen möglich. Bei Zeitüberschreitung
+Im Live-Modus sendet das Spiel vollständige Beiträge an OpenAI,
+auch Vermutungen. Einige eindeutige Unlust-Sätze und erkannte private
+Angaben werden vorher lokal abgefangen. Die KI erhält die Spielstufe, die Bildreihenfolge,
+die aktuelle Markierung, die bekannten Spuren und die letzten zwölf
+Gesprächseinträge dieser Runde. Die eigentliche Lösungsprüfung erfolgt
+auf dem Gerät. Der Dialog wird am Rundenende aus dem Spiel gelöscht.
+Pro Runde sind bis zu sechs KI-Anfragen möglich. Weitere Beiträge
+beantwortet das Spiel lokal. Bei Zeitüberschreitung
 oder einem Fehler erscheinen lokale Hinweise. Eine bereits übertragene
 Frage kann auch dann bei OpenAI angekommen sein.
 
