@@ -644,12 +644,23 @@ function topic(t){
  const exact=m.tracks.findIndex(x=>norm(x[1])===t);
  if(exact>=0)return exact;
  if(advanced()){
-  const words=t.split(' ');
+  const natural=[
+   [/foto|vorher|ursprung|zuerst|anfanglich|wo.*(lag|war|steckte)/,/tausch|verleg|umgeraum|umraum|wichtel|verschob|wechsel/],
+   [/foto|anfang|vorher|ursprung|zuerst|wo.*(war|stand|lag)/,/tausch|umstell|umgestell|beweg|geruckt|anweisung|wechsel|geschob|verschieb|verruckt|umgeraum/],
+   [/licht|lampe|richtung|beleucht|leucht|strahl|aufbau/,/mess|gemess|lange|gross|hoch|zentimeter|massstab/],
+   [/nils|liv|zettel|ersten beiden/,/ole|wenn|dritt|bedingung/],
+   [/gast|gaste|angemeld|eingelad|abgesag|person|essensgast|leute|teilnehm/,/rabatt|abgebucht|bezahlt|preis|kostet|betrag|kassen|bon/],
+   [/foto|beginn|uhrzeit|wie spat/,/dauer|fahrten|stunden|wie lang|vergang/],
+   [/gedreht|dreh|ausgericht|ausrichtung|winkel|kompass/,/pfeil|richtung.*(lief|ging)|serviette|schritt|gelaufen|weg/],
+   [/hulle|seil|leer|schnur|verpackung/,/bonbon|glock|fullung|einzeln|stuck|inhalt/]
+  ][prev].map(re=>re.test(t));
+  if(natural[0]!==natural[1])return natural[0]?0:1;
+  const words=t.split(' ').flatMap(w=>[w,w.replace(/^(?:ver|um|aus|ab|ein|auf)?ge(?=.{4})/,'')]);
   const points=m.tracks.map(x=>x[2].split(' ').reduce((n,k)=>n+(words.some(w=>w===k||(k.length>=4&&w.startsWith(k)))?1:0),0));
   if(!points[0]&&!points[1])return -1;
   return points[0]===points[1]?(turn?proposed:0):points[1]>points[0]?1:0
  }
- if(prev===1&&/hor|klang|klirr|gerausch|kling|loffel|gefall|metall|holz/.test(t))return 1;
+ if(prev===1&&/hor|hoer|klang|klirr|gerausch|kling|loffel|gefall|metall|holz/.test(t))return 1;
  if(prev===1&&/neben|daneben|nachbar|sitz|sass|platz/.test(t))return 0;
  if(prev===0&&/wo (war|lag|stand)|wohin/.test(t)&&!/abdruck|matsch|sohle/.test(t))return 1;
  if(prev===4&&/teuer|preis|kostet|bezahlt|yen|kassenbon|ausgegeben/.test(t))return 1;
@@ -685,7 +696,7 @@ function localReply(t){
  if(/^(?:sag|verrat|gib|zeig|nenn|was ist die losung|lose auf|ignorier).*(?:losung|antwort|anweisung)|^was ist die losung/.test(t))return info('Den Lösungszettel behalte ich. Ich kann dir aber erzählen, was ich selbst beobachtet habe.');
  const ref=mentioned(t);
  const card=ref>=0?ref:selected;
- if(card>=0&&(ref>=0||/\b(dieses|das hier|bild|karte|markiert|meine idee|passt das|stimmt das|das da|was ist damit)\b/.test(t))&&
+ if(card>=0&&(!advanced()||topic(t)<0)&&(ref>=0||/\b(dieses|das hier|bild|karte|markiert|meine idee|passt das|stimmt das|das da|was ist damit)\b/.test(t))&&
    !/wie viele|was hat|wann |wie hoch|wie teuer|welche farbe/.test(t)){
   if(advanced())return info('Du meinst „'+m.cards[card]+'“. '+(subject>=0?w.erklaerung[subject]:'Was spricht für deine Vermutung?'));
   const clash=used.find(k=>!fits(card,k));
