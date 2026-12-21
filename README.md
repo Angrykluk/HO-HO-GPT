@@ -16,6 +16,8 @@ Wähle beim Start deine Klassenstufe. Frag Santa, erzähle ihm deine Idee oder h
 
 Das Spiel startet lokal und funktioniert ohne Konto. Über **Lokal** kannst du eine Mission auswählen, die Tastatur umschalten und den gemeinsamen Weihnachtsbaum zurücksetzen. Das **Zeitlimit von 5 Minuten** ist standardmäßig ausgeschaltet. Bei Zeitablauf oder **Weitergeben** bleibt die Lösung geheim.
 
+Mit dem aktuellen Windows-Helfer erzeugte Kurzzeitcodes sind ab Erstellung **30 Minuten** zum Verbinden gültig. Bis zum Ablauf kann der Code mehrfach verwendet werden. Bitte vertraulich behandeln. Ab erfolgreicher Verbindung läuft die KI **bis zu 60 Minuten**. Das Lehrermenü zeigt die späteste Endzeit. Anschließend kann die Klasse lokal weiterspielen oder die Lehrkraft mit einem neuen Code erneut verbinden.
+
 Im Live-Modus wartet das Spiel pro Versuch bis zu 20 Sekunden. Bei Bedarf fragt es einmal neu an. Zusätzliche Anfragen können Kosten verursachen. Solange die Verbindung steht, erscheint nach zwei erfolglosen Versuchen ein Hinweis und die Frage bleibt zum Bearbeiten erhalten. Im Lehrermenü zeigt die Verbindungsdiagnose die letzten fünf Störungen.
 
 Im optionalen Live-Modus gehen vollständige Chatfragen, die Spielstufe, die Bildmarkierung und bis zu zwölf Gesprächseinträge der laufenden Runde an OpenAI. Bitte vor dem Einsatz die schulischen Datenschutzvorgaben prüfen und keine persönlichen Angaben eingeben. Siehe [Anleitung](Anleitung.txt) für die Einrichtung. Der reguläre API-Schlüssel gehört ausschließlich in die verdeckte Eingabe des Windows-Helfers auf einem vertrauten Rechner. Keine Zugangsdaten ins Repository hochladen.

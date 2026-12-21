@@ -83,7 +83,7 @@ brauchst du einen vertraulichen Weg, den langen Kurzzeitcode zu übertragen.
 3. Der erzeugte temporäre Code beginnt mit ek_. Nur diesen Code am
    Board verwenden. Bei gleicher Windows-Sitzung mit j kopieren.
    Im Spiel oben rechts „Lokal“ öffnen, Code einfügen und innerhalb
-   von fünf Minuten nach Erzeugung „KI verbinden“ anklicken. Den
+   von 30 Minuten nach Erzeugung die KI-Verbindung herstellen. Den
    Kurzzeitcode ebenfalls vertraulich behandeln. Er kann bis zu seinem
    Ablauf weitere Sitzungen ermöglichen. Terminal danach schließen,
    Zwischenablage einschließlich Verlauf leeren. Nichts in GitHub,
@@ -91,8 +91,11 @@ brauchst du einen vertraulichen Weg, den langen Kurzzeitcode zu übertragen.
 4. „KI live“ zeigt einen offenen Datenkanal. Mit „Fertig“ zurück.
    Stelle eine Frage. Eine echte Modellantwort ist als „Santa · KI“
    gekennzeichnet. Bei „Santa · lokal“ wurde lokal geantwortet.
-   Das Spiel trennt die Sitzung nach 55 Minuten. Ein Neuladen beendet
-   die Verbindung und setzt den Baum zurück. Bei Bedarf neu aktivieren.
+   Die KI läuft ab erfolgreicher Verbindung bis zu 60 Minuten. Die Zeit
+   vor dem Verbinden wird davon nicht abgezogen. Das Lehrermenü zeigt
+   die späteste Endzeit. Danach kann lokal weitergespielt werden.
+   Für weitere KI-Runden einen neuen Code erzeugen und verbinden.
+   Ein Neuladen beendet die Verbindung und setzt den Baum zurück.
 5. Nach der Pause im Startmenü „KI live“ → „Trennen“ wählen, Tab
    schließen und den Projekt-Key auf der Plattform widerrufen.
 

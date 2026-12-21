@@ -22,7 +22,7 @@ try {
         return
     }
     $body = @{
-        expires_after = @{anchor='created_at';seconds=300}
+        expires_after = @{anchor='created_at';seconds=1800}
         session = @{
             type='realtime'
             model='gpt-realtime-mini'
@@ -33,8 +33,13 @@ try {
     } | ConvertTo-Json -Depth 6 -Compress
     $result = Invoke-RestMethod -Uri 'https://api.openai.com/v1/realtime/client_secrets' -Method Post -Headers @{Authorization="Bearer $key"} -ContentType 'application/json' -Body $body -TimeoutSec 20 -MaximumRedirection 0
     if ($result.value -notmatch '^ek_[a-zA-Z0-9._-]{10,}$') { Write-Host 'Kein verwendbarer Kurzzeitcode erhalten.';return }
-    Write-Host 'Kurzzeitcode fuer das Lehrermenue. Innerhalb von 5 Minuten verbinden!' -ForegroundColor Green
-    Write-Host 'Nicht vor der Klasse zeigen. Nicht per Mail oder Chat versenden.'
+    Write-Host 'Kurzzeitcode fuer das Lehrermenue. Innerhalb von 30 Minuten verbinden!' -ForegroundColor Green
+    if ($result.expires_at) {
+        $until = [DateTimeOffset]::FromUnixTimeSeconds([long]$result.expires_at).ToLocalTime()
+        Write-Host ('Verbindung vor {0:HH:mm:ss} Uhr herstellen.' -f $until)
+    }
+    Write-Host 'Ab Verbindungsaufbau bis zu 60 Minuten KI am Board.'
+    Write-Host 'Bis zum Ablauf mehrfach nutzbar. Nicht vor der Klasse zeigen. Nicht per Mail oder Chat versenden.'
     Write-Host $result.value -ForegroundColor Yellow
     Write-Host 'Seite oeffnen, oben rechts Lokal anklicken, Kurzzeitcode einfuegen, KI verbinden.'
     if ((Read-Host 'Nur den Kurzzeitcode in die Zwischenablage kopieren? (j/N)') -eq 'j') {

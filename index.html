@@ -227,7 +227,7 @@ body.play #admin{display:none}body.play #sky{filter:brightness(.5)}
 <div id="classes"><button id="five">Klasse 5<small>Originalrätsel</small></button><button id="six">Klasse 6<small>Knifflig mit Starthilfe</small></button><button id="seven">Klasse 7<small>Knifflig mit kurzem Tipp</small></button><button id="eight">Ab Klasse 8<small>Knifflig ohne Starthilfe</small></button></div>
 <button id="backHome">Zurück</button></dialog>
 <dialog id="settings"><div class="row"><h2>Lehrermenü</h2><button id="close" aria-label="Schließen">✕</button></div>
-<p>Ohne Verbindung spielt ihr mit vorbereiteten Hinweisen. Für Live-Rückfragen einen temporären OpenAI-Code einfügen.</p>
+<p>Ohne Verbindung spielt ihr mit vorbereiteten Hinweisen. Mit dem Kurzzeitcode innerhalb von 30 Minuten nach Erstellung verbinden. Danach ist die KI bis zu 60 Minuten live.</p>
 <input type="password" id="token" autocomplete="off" placeholder="Kurzzeitcode aus dem Windows-Helfer" aria-label="Temporärer Zugang">
 <div class="row"><button id="connect" class="good">KI verbinden</button><button id="disconnect">Trennen</button></div>
 <p id="note" role="status">Lokal spielbereit.</p>
@@ -852,6 +852,7 @@ function complete(){
 function home(){seen.clear();dialogue=[];phase='home';$('choices').replaceChildren();serial++;$('entry').value='';$('chat').replaceChildren();show('home')}
 $('next').onclick=home;
 function tick(){
+ if(peer&&deadline&&Date.now()>=deadline)endLiveSession();
  if(phase==='home')return;
  if(phase==='end'){let n=Math.ceil((finish+14000-Date.now())/1000);if(n<=0)home();else $('back').textContent='Automatisch zurück in '+n+' s';return}
  if(!timed||expired())return;
@@ -861,6 +862,7 @@ function tick(){
 setInterval(tick,250);document.addEventListener('visibilitychange',tick);
 
 // WebRTC, ausschließlich Text. Keine Mikrofonfreigabe. Kein persistenter Speicher.
+const liveDurationMs=60*60*1000;
 let peer=null,channel=null,deadline=0,pending=new Map(),sessionTimer;
 function online(){return channel?.readyState==='open'&&Date.now()<deadline}
 function setConnectionStatus(s){
@@ -868,9 +870,12 @@ function setConnectionStatus(s){
  $('privacy').textContent=online()?'Volltext an OpenAI · Keine privaten Angaben!':'Keine Namen oder privaten Infos eingeben.';
  $('entry').placeholder=online()?'Frage an OpenAI – keine privaten Angaben':'Was möchtest du von Santa wissen?';
 $('note').textContent=s;$('mode').textContent=online()?'KI live':'Lokal';$('admin').classList.toggle('live',online());$('connect').disabled=!!peer;$('disconnect').disabled=!peer}
+function endLiveSession(){
+ stopAI('60 Minuten vorbei. Für weitere KI-Runden einen neuen Kurzzeitcode eingeben.')
+}
 function stopAI(reason){
- let old=peer;peer=channel=null;clearTimeout(sessionTimer);old?.close();
- if(old&&!reason.startsWith('Verbindung getrennt'))recordIssue(reason);
+ let old=peer;peer=channel=null;deadline=0;clearTimeout(sessionTimer);old?.close();
+ if(old&&!reason.startsWith('Verbindung getrennt')&&!reason.startsWith('60 Minuten'))recordIssue(reason);
  for(let fn of pending.values())fn('','Verbindung beendet');pending.clear();setConnectionStatus(reason)
 }
 $('disconnect').onclick=()=>stopAI('Verbindung getrennt. Lokale Hinweise aktiv.');
@@ -885,7 +890,14 @@ $('connect').onclick=async()=>{
  sessionTimer=setTimeout(()=>stopAI('Zeitüberschreitung. WebRTC und Schulnetz prüfen.'),17000);
  dc.onclose=()=>{if(peer===conn)stopAI('Verbindung beendet. Lokale Hinweise aktiv.')};
  conn.onconnectionstatechange=()=>{if(peer===conn&&['failed','closed'].includes(conn.connectionState))stopAI('Verbindung verloren. Lokale Hinweise aktiv.')};
- dc.onopen=()=>{if(peer!==conn)return;clearTimeout(sessionTimer);deadline=Date.now()+55*60000;sessionTimer=setTimeout(()=>stopAI('55 Minuten vorbei. Bitte bei Bedarf neu verbinden.'),55*60000);setConnectionStatus('Verbunden. Textmodus für bis zu 55 Minuten. Bei Live-Antworten steht „Santa · KI“ im Chat.')};
+ dc.onopen=()=>{
+  if(peer!==conn||deadline)return;
+  clearTimeout(sessionTimer);
+  deadline=Date.now()+liveDurationMs;
+  sessionTimer=setTimeout(()=>{if(peer===conn)endLiveSession()},liveDurationMs);
+  const until=new Date(deadline).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+  setConnectionStatus('Verbunden für bis zu 60 Minuten, längstens bis '+until+' Uhr. Bei Live-Antworten steht „Santa · KI“ im Chat.')
+ };
  dc.onmessage=({data})=>{
  if(conn!==peer)return;
  let e;try{e=JSON.parse(data)}catch{return}
